@@ -14,6 +14,7 @@ from app.database.connection import SessionLocal
 from app.database.models import Order, Approval, Refund
 
 from app.services.refund_service import execute_refund
+from app.config import settings
 
 
 # ==================================================
@@ -23,7 +24,8 @@ from app.services.refund_service import execute_refund
 logger = logging.getLogger(__name__)
 
 llm = ChatOllama(
-    model="llama3.2:3b",
+    base_url=settings.OLLAMA_BASE_URL,
+    model=settings.OLLAMA_MODEL,
     temperature=0
 )
 
